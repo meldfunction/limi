@@ -82,14 +82,15 @@
   .band { height: min(52svh, 26rem); }
   .band img { object-position: 50% 60%; }
 
-  .intro { padding-top: 3.5rem; }
-  .section { padding-top: 5rem; }
+  .intro { padding-top: 3.5rem; padding-bottom: 0; }
+  .section { padding-top: 3.5rem; }
   .pairs > div { padding: 1.5rem 0; border-top: 1px solid var(--line); }
   .pairs > div:last-child { border-bottom: 1px solid var(--line); }
   .pairs p { color: var(--soft); max-width: 58ch; }
   .pairs .row { grid-template-columns: 15rem minmax(0, 1fr) 13rem; }
 
   .wordmark a { color: inherit; text-decoration: none; }
+  .emblem { grid-column: 1; align-self: center; justify-self: start; width: 10rem; max-width: 100%; height: auto; aspect-ratio: 660 / 530; color: var(--thread); }
   .mark { width: 2.1rem; height: 1.7rem; color: var(--thread); vertical-align: -.4rem; margin-right: .6rem; }
   .tagline { font-family: 'Fraunces', Georgia, serif; font-size: 1.25rem; color: #D2A05C; margin-top: 1rem; }
   .view-title { font-size: clamp(2rem, 5vw, 3rem); padding-bottom: 1.5rem; }
@@ -112,6 +113,7 @@
     header .write, .state { justify-self: start; text-align: left; }
     .foot { grid-template-columns: 1fr; }
     h1, .what, .why { grid-column: 1; }
+    .emblem { width: 6rem; margin-bottom: 1rem; }
     nav { grid-column: 1; justify-content: space-between; gap: .75rem; }
     .pairs .row { grid-template-columns: minmax(0, 1fr); }
   }
@@ -141,6 +143,7 @@
 
   <div class="page">
     <section class="intro row" aria-label="What we do">
+      <svg class="emblem" viewBox="-330 -250 660 530" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-linecap="round"><path stroke-width="28" d="M-300 230C-300-390 300-390 300 230"/><path stroke-width="22" d="M0 250C0 120 0 20 0-130M0 250C0 130-60 90-145 0M0 250C0 150 60 120 148 55"/></g><circle cx="0" cy="-140" r="44" fill="currentColor"/><circle cx="-155" cy="-8" r="37" fill="currentColor"/><circle cx="160" cy="45" r="28" fill="none" stroke="currentColor" stroke-width="18"/></svg>
       <p class="what">We are a practice studio. We create, consult and cultivate spaces for receptivity and dialogue, to make room for deeper engagement through creativity, regeneration and awareness. Our work moves across the personal, the interpersonal and the systemic.</p>
     </section>
 
