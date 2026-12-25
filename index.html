@@ -4,116 +4,292 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Limicelia</title>
+<link rel="icon" type="image/png" href="img/icon.png">
+<meta name="description" content="A practice studio. Build room for what is still growing.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Public+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet">
 <style>
-  *,*::before,*::after{box-sizing:border-box; margin:0; padding:0;}
-  :root{
-    --ink:#0E0D0A; --paper:#F2EAD8; --line:rgba(242,234,216,.14);
-    --gold:#C9914A;
-    --serif:'Fraunces', serif; --sans:'Public Sans', sans-serif;
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    color-scheme: light dark;
+    --ground: #F6F0E2; --text: #14120E; --soft: #4A453B; --line: #CFC4A9; --thread: #7A5215;
   }
-  html,body{height:100%;}
-  body{
-    background:var(--ink); color:var(--paper); font-family:var(--sans); font-weight:400;
-    min-height:100vh; display:flex; flex-direction:column; align-items:center;
-    padding:64px 24px 0;
+  @media (prefers-color-scheme: dark) {
+    :root { --ground: #0E0D0A; --text: #F2EAD8; --soft: #C4BCA9; --line: #34302A; --thread: #D2A05C; }
   }
-  .wrap{max-width:760px; width:100%; text-align:center; margin:auto 0;}
-  .logotype{
-    font-family:var(--serif); font-weight:500; font-size:clamp(26px,5vw,36px);
-    letter-spacing:.08em; text-transform:uppercase; margin-bottom:32px;
-  }
-  .mission{
-    font-family:var(--serif); font-weight:400; font-size:clamp(16px,2.4vw,19px);
-    line-height:1.65; color:var(--paper); opacity:.85;
-  }
-  .mission + .mission{margin-top:20px;}
-  .initiatives{margin-top:56px; text-align:left;}
-  .initiatives-label{
-    font-size:.72rem; letter-spacing:.14em; text-transform:uppercase;
-    color:var(--gold); font-weight:600; margin-bottom:16px; text-align:center;
-  }
-  .initiatives-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:16px;}
-  @media(max-width:640px){.initiatives-grid{grid-template-columns:1fr;}}
-  .initiative-card{
-    display:block; text-decoration:none; color:var(--paper);
-    border:1px solid var(--line); border-top:3px solid var(--accent, var(--line)); padding:24px 22px; border-radius:2px;
-    background:rgba(242,234,216,.02); transition:border-color .2s, transform .2s;
-  }
-  .initiative-card:hover{border-color:var(--accent, var(--gold)); transform:translateY(-2px);}
-  .initiative-card h2{font-family:var(--serif); font-weight:500; font-size:1.1rem; margin-bottom:8px;}
-  .initiative-card p{font-size:.85rem; line-height:1.55; color:var(--paper); opacity:.7;}
-  .initiative-card .go{display:block; margin-top:14px; font-size:.78rem; font-weight:600; color:var(--accent, var(--gold));}
-  .initiative-card.c-gold{--accent:var(--gold);}
-  .initiative-card.c-rust{--accent:#C2622F;}
-  .initiative-card.c-sage{--accent:#6E9178;}
-  .initiative-card.c-indigo{--accent:#7B8FBF;}
-  .initiative-card.c-plum{--accent:#9E7BAF;}
-  .coming-soon{display:inline-block; margin-top:14px; font-size:.72rem; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--line); opacity:.8;}
-  .initiative-card.placeholder{
-    border-top-color:var(--line); border-style:dashed; opacity:.5; cursor:default;
-  }
-  .initiative-card.placeholder:hover{border-color:var(--line); transform:none;}
-  .give{margin-top:32px;}
-  .give a{display:inline-block; padding:12px 28px; border:2px solid var(--gold); border-radius:2px; color:var(--paper); text-decoration:none; font-weight:600;}
-  .give a:hover{text-decoration:underline; text-underline-offset:4px;}
-  .give a:focus-visible{outline:3px solid var(--paper); outline-offset:3px;}
-  footer{
-    width:100%; max-width:760px; margin-top:72px;
-    border-top:1px solid var(--line); padding:24px 0 28px;
-    display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;
-    font-size:.78rem; color:var(--paper); opacity:.5;
+  body { background: var(--ground); color: var(--text); font: 400 1rem/1.65 'Public Sans', system-ui, sans-serif; }
+  .page { width: min(100% - 3rem, 66rem); margin-inline: auto; }
+
+  /* One set of columns for the whole page, so every row starts and ends on the same lines. */
+  .row { display: grid; grid-template-columns: 15rem minmax(0, 1fr) 13rem; column-gap: 2.5rem; row-gap: .5rem; align-items: baseline; }
+
+  h1, h2, h3, .wordmark { font-family: 'Fraunces', Georgia, serif; font-weight: 400; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  a { color: var(--thread); text-underline-offset: .22em; }
+  a:hover { text-decoration-thickness: 2px; }
+  a:focus-visible { outline: 3px solid var(--thread); outline-offset: 3px; border-radius: 2px; }
+  .skip { position: absolute; left: -999rem; }
+  .skip:focus { left: 1rem; top: 1rem; background: var(--ground); padding: .5rem 1rem; }
+
+  header { padding: 2.5rem 0 3.5rem; }
+  .wordmark { font-weight: 500; letter-spacing: .1em; text-transform: uppercase; font-size: 1.15rem; }
+  header .write { justify-self: end; font-weight: 600; }
+
+  .intro { padding-bottom: 4rem; }
+  h1 { grid-column: 1 / -1; font-size: clamp(2rem, 5.2vw, 3.5rem); line-height: 1.12; max-width: 20ch; margin-bottom: 2rem; }
+  .what { grid-column: 2 / -1; margin: 0; max-width: 62ch; font-size: 1.125rem; }
+  .why  { grid-column: 2 / -1; max-width: 62ch; color: var(--soft); margin-top: 1rem; }
+
+  h2 { font-size: 1.5rem; padding-bottom: 1rem; }
+  ul { list-style: none; }
+  .thread li { position: relative; padding: 1.5rem 0 1.5rem 2rem; border-top: 1px solid var(--line); }
+  .thread li:last-child { border-bottom: 1px solid var(--line); }
+  /* The thread: one line joining the initiatives. A filled knot is open now; a ring is still to come. */
+  .thread li::before { content: ""; position: absolute; left: .375rem; top: -1px; bottom: 0; width: 1px; background: var(--thread); }
+  .thread li:first-child::before { top: 2.3rem; }
+  .thread li:last-child::before { bottom: auto; height: 2.3rem; }
+  .thread li::after { content: ""; position: absolute; left: 0; top: 1.9rem; width: .8125rem; height: .8125rem; border-radius: 50%; background: var(--thread); border: 2px solid var(--thread); }
+  .thread li.later::after { background: var(--ground); }
+  .thread .row { grid-template-columns: 13rem minmax(0, 1fr) 13rem; }
+  h3 { font-size: 1.3rem; line-height: 1.3; }
+  .thread p { color: var(--soft); max-width: 58ch; }
+  .state { justify-self: end; text-align: right; }
+  .later .state { color: var(--soft); }
+
+
+  nav { grid-column: 2 / -1; display: flex; justify-content: flex-end; gap: 2rem; }
+  nav a { font-weight: 600; white-space: nowrap; }
+
+  /* Photographs rest in grey. Colour, warmed toward the gold, opens where the pointer is. */
+  .scene { position: relative; overflow: hidden; background: #0E0D0A; --x: 50%; --y: 40%; --r: 0px; }
+  .scene img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .scene .grey { filter: grayscale(1) contrast(1.05) brightness(.85); }
+  .scene .warm { filter: sepia(.25) saturate(1.2);
+    -webkit-mask-image: radial-gradient(circle var(--r) at var(--x) var(--y), #000 45%, transparent 100%);
+            mask-image: radial-gradient(circle var(--r) at var(--x) var(--y), #000 45%, transparent 100%);
+    opacity: 0; transition: opacity .9s ease; }
+  .scene:hover .warm { opacity: 1; }
+  @media (hover: none) { .scene .warm { opacity: .85; -webkit-mask-image: none; mask-image: none; } }
+  @media (prefers-reduced-motion: reduce) { .scene .warm { transition: none; -webkit-mask-image: none; mask-image: none; } }
+
+  .hero { min-height: min(78svh, 44rem); display: flex; flex-direction: column; justify-content: flex-end; }
+  .hero img { object-position: 50% 68%; }
+  .hero-text { position: relative; padding: 7rem 0 2.5rem; color: #F2EAD8;
+    background: linear-gradient(to bottom, rgba(14,13,10,0), rgba(14,13,10,.82) 6rem, rgba(14,13,10,.94)); }
+  .hero-text h1 { margin: 0; }
+  .band { height: min(52svh, 26rem); }
+  .band img { object-position: 50% 60%; }
+
+  .intro { padding-top: 3.5rem; }
+  .section { padding-top: 5rem; }
+  .pairs > div { padding: 1.5rem 0; border-top: 1px solid var(--line); }
+  .pairs > div:last-child { border-bottom: 1px solid var(--line); }
+  .pairs p { color: var(--soft); max-width: 58ch; }
+  .pairs .row { grid-template-columns: 15rem minmax(0, 1fr) 13rem; }
+
+  .wordmark a { color: inherit; text-decoration: none; }
+  .mark { width: 2.1rem; height: 1.7rem; color: var(--thread); vertical-align: -.4rem; margin-right: .6rem; }
+  .tagline { font-family: 'Fraunces', Georgia, serif; font-size: 1.25rem; color: #D2A05C; margin-top: 1rem; }
+  .view-title { font-size: clamp(2rem, 5vw, 3rem); padding-bottom: 1.5rem; }
+  .view-title:focus, h2:focus { outline: none; }
+  header nav a[aria-current="page"] { text-decoration-thickness: 3px; }
+  .say { font-family: 'Fraunces', Georgia, serif; font-size: 1.2rem; line-height: 1.45; color: var(--text) !important; margin-bottom: .6rem; }
+
+  footer { margin-top: 5rem; border-top: 2px solid var(--thread); padding: 3rem 0 2rem; font-size: .9rem; color: var(--soft); }
+  .foot { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 2rem; align-items: start; }
+  .foot nav { display: flex; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: .6rem; grid-column: auto; }
+  .foot h2 { font-size: 1rem; padding: 0; color: var(--text); }
+  .foot .wordmark { color: var(--text); margin-bottom: .6rem; }
+  .legal { border-top: 1px solid var(--line); margin-top: 2.5rem; padding-top: 1.25rem; font-size: .8rem; }
+  @media (max-width: 64rem) { .foot { grid-template-columns: 1fr 1fr; } }
+
+  @media (max-width: 52rem) {
+    .page { width: calc(100% - 2.5rem); }
+    .row, .thread .row { grid-template-columns: minmax(0, 1fr); }
+    header { padding: 1.5rem 0 2.5rem; }
+    header .write, .state { justify-self: start; text-align: left; }
+    .foot { grid-template-columns: 1fr; }
+    h1, .what, .why { grid-column: 1; }
+    nav { grid-column: 1; justify-content: space-between; gap: .75rem; }
+    .pairs .row { grid-template-columns: minmax(0, 1fr); }
   }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <div class="logotype">Limicelia</div>
-  <p class="mission">“We believe many of our greatest challenges stem from a paradigm of oversimplification and reductionism, of solutionism and optimization. It flattens what it studies without ever living inside it.”</p>
-  <p class="mission">We are a practice studio focused on attending to what's alive in our communities and organizations — creating, consulting, and cultivating spaces for receptivity and dialogue to make room for deeper engagement through creativity, regeneration, and awareness. Our work moves across the personal, the interpersonal, and the systemic.</p>
-
-  <p class="give"><a href="https://givebutter.com/limiceliaorg-yvhfqe">Give to Limicelia</a></p>
-
-  <div class="initiatives">
-    <p class="initiatives-label">Initiatives</p>
-    <div class="initiatives-grid">
-      <a class="initiative-card c-gold" href="https://practice.presentofwork.org">
-        <h2>The Present of Work</h2>
-        <p>Home to our services, approach, and practice work.</p>
-        <span class="go">Visit practice.presentofwork.org →</span>
-      </a>
-      <a class="initiative-card c-rust" href="https://reclaimwork.org">
-        <h2>Reclaim Work</h2>
-        <p>Reimagining human work in the face of extractive economic and technological development.</p>
-        <span class="go">Visit reclaimwork.org →</span>
-      </a>
-      <div class="initiative-card c-sage">
-        <h2>Zen Privacy Collective</h2>
-        <p>Privacy as intentional practice, not paranoia — workshops, organizational design, and open research for people and organizations protecting what matters. Still a work in progress; formal launch coming soon.</p>
-        <a class="go" href="https://zenprivacycollective.org/" target="_blank" rel="noopener">Visit zenprivacycollective.org →</a>
-        <a class="go" href="mailto:hello@limicelia.org" style="margin-top:6px">Email hello@limicelia.org for more →</a>
-      </div>
-      <div class="initiative-card c-indigo placeholder">
-        <h2>Living Systems Research Initiative</h2>
-        <p>Inquiry at the intersection of ecology, complexity, and organizational life — exploring what it means to work with living systems rather than on them.</p>
-        <span class="coming-soon">Coming Soon</span>
-      </div>
-      <div class="initiative-card c-plum placeholder">
-        <h2>Coherence Weaving</h2>
-        <p>Practices and frameworks for restoring coherence across fractured teams, communities, and institutions — where pattern recognition meets relational repair.</p>
-        <span class="coming-soon">Coming Soon</span>
-      </div>
-    </div>
-  </div>
+<a class="skip" href="#main">Skip to content</a>
+<div class="page">
+  <header class="row">
+    <p class="wordmark"><a href="#home"><svg class="mark" viewBox="-330 -250 660 530" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-linecap="round"><path stroke-width="28" d="M-300 230C-300-390 300-390 300 230"/><path stroke-width="22" d="M0 250C0 120 0 20 0-130M0 250C0 130-60 90-145 0M0 250C0 150 60 120 148 55"/></g><circle cx="0" cy="-140" r="44" fill="currentColor"/><circle cx="-155" cy="-8" r="37" fill="currentColor"/><circle cx="160" cy="45" r="28" fill="none" stroke="currentColor" stroke-width="18"/></svg>Limicelia</a></p>
+    <nav aria-label="On this page">
+      <a href="#work">Initiatives</a>
+      <a href="#about">About</a>
+      <a href="#support">Take part</a>
+      <a href="https://givebutter.com/limiceliaorg-yvhfqe">Give</a>
+    </nav>
+  </header>
 </div>
 
-<footer>
-  <span>© 2026 Limicelia</span>
-  <span>hello@limicelia.org</span>
-  <span>A fiscally sponsored project of Inquiring Systems Inc.</span>
-</footer>
+<main id="main">
+  <div data-view="home">
+  <section class="scene hero" aria-labelledby="lead">
+    <img class="grey" src="img/forest-path.jpg" alt="A path through tall trees into morning fog">
+    <img class="warm" src="img/forest-path.jpg" alt="">
+    <div class="hero-text"><div class="page"><h1 id="lead">Attending to what's alive in our communities and organizations</h1><p class="tagline">Build room for what is still growing</p></div></div>
+  </section>
+
+  <div class="page">
+    <section class="intro row" aria-label="What we do">
+      <p class="what">We are a practice studio. We create, consult and cultivate spaces for receptivity and dialogue, to make room for deeper engagement through creativity, regeneration and awareness. Our work moves across the personal, the interpersonal and the systemic.</p>
+    </section>
+
+    <section class="section" aria-labelledby="work">
+      <h2 id="work" tabindex="-1">Initiatives</h2>
+      <ul class="thread">
+        <li>
+          <div class="row">
+            <h3>The Present of Work</h3>
+            <div><p class="say">The Present of Work helps people fix what is really wrong at work, together, instead of buying another quick fix.</p><p>Something feels off on your team and the last reorg did not help. We listen, stay with it, and work out with your people what to do next.</p></div>
+            <a class="state" href="https://practice.presentofwork.org">Visit The Present of Work</a>
+          </div>
+        </li>
+        <li>
+          <div class="row">
+            <h3>Reclaim Work</h3>
+            <p>Reimagining human work in the face of extractive economic and technological development.</p>
+            <a class="state" href="https://reclaimwork.org">Visit Reclaim Work</a>
+          </div>
+        </li>
+        <li>
+          <div class="row">
+            <h3>Zen Privacy Collective</h3>
+            <div><p class="say">Zen Privacy Collective helps people see what their phones give away and change it, together, without the panic.</p><p>Your phone tells on you. We show you what it says and how to make it say less. No lectures. For adults 18 and over, with packages for teams and organizations.</p></div>
+            <a class="state" href="https://zenprivacycollective.org/">Visit Zen Privacy Collective</a>
+          </div>
+        </li>
+        <li class="later">
+          <div class="row">
+            <h3>Living Systems Research Initiative</h3>
+            <p>Inquiry at the intersection of ecology, complexity and organizational life: what it means to work with living systems rather than on them.</p>
+            <span class="state">Coming soon</span>
+          </div>
+        </li>
+        <li class="later">
+          <div class="row">
+            <h3>Coherence Weaving</h3>
+            <p>Practices and frameworks for restoring coherence across fractured teams, communities and institutions, where pattern recognition meets relational repair.</p>
+            <span class="state">Coming soon</span>
+          </div>
+        </li>
+      </ul>
+    </section>
+  </div>
+  </div>
+
+  <div data-view="about">
+  <div class="scene band">
+    <img class="grey" src="img/puffball.jpg" alt="Three small puffball mushrooms among fallen leaves">
+    <img class="warm" src="img/puffball.jpg" alt="">
+  </div>
+
+  <div class="page">
+    <section class="section pairs" aria-labelledby="about">
+      <h1 id="about" class="view-title" tabindex="-1">About</h1>
+      <div class="row">
+        <h3>Why we exist</h3>
+        <p>We believe many of our greatest challenges stem from a paradigm of oversimplification and reductionism, of solutionism and optimization. It flattens what it studies without ever living inside it.</p>
+      </div>
+      <div class="row">
+        <h3>How we are held</h3>
+        <p>Limicelia is co-stewarded, not managed. Our collaborators are practitioners who share practice and mutual accountability.</p>
+      </div>
+      <div class="row">
+        <h3>Our fiscal sponsor</h3>
+        <p>Limicelia is a fiscally sponsored project of Inquiring Systems Inc., a 501(c)(3) nonprofit in Santa Rosa, California (EIN 94-2524840). It holds the tax-exempt status and receives gifts on our behalf.</p>
+        <p class="state"><a href="https://www.inquiringsystems.org/">Visit Inquiring Systems</a><br><a href="https://projects.propublica.org/nonprofits/organizations/942524840">See its public record</a></p>
+      </div>
+    </section>
+
+  </div>
+  </div>
+
+  <div data-view="support">
+  <div class="page">
+    <section class="section pairs" aria-labelledby="support">
+      <h1 id="support" class="view-title" tabindex="-1">Take part</h1>
+      <div class="row">
+        <h3>Give</h3>
+        <p>General gifts support the whole of Limicelia. They go through Inquiring Systems, our fiscal sponsor.</p>
+        <a class="state" href="https://givebutter.com/limiceliaorg-yvhfqe">Give to Limicelia</a>
+      </div>
+      <div class="row">
+        <h3>Work with us</h3>
+        <p>Bring us a question your organization or community is sitting with.</p>
+        <a class="state" href="mailto:hello@limicelia.org?subject=Working%20together">Start a conversation</a>
+      </div>
+      <div class="row">
+        <h3>Collaborate</h3>
+        <p>If your practice sits near ours, tell us what you are tending.</p>
+        <a class="state" href="mailto:hello@limicelia.org?subject=Collaborating">Introduce yourself</a>
+      </div>
+    </section>
+  </div>
+  </div>
+</main>
+
+<div class="page">
+  <footer>
+    <div class="foot">
+      <div>
+        <p class="wordmark"><svg class="mark" viewBox="-330 -250 660 530" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-linecap="round"><path stroke-width="28" d="M-300 230C-300-390 300-390 300 230"/><path stroke-width="22" d="M0 250C0 120 0 20 0-130M0 250C0 130-60 90-145 0M0 250C0 150 60 120 148 55"/></g><circle cx="0" cy="-140" r="44" fill="currentColor"/><circle cx="-155" cy="-8" r="37" fill="currentColor"/><circle cx="160" cy="45" r="28" fill="none" stroke="currentColor" stroke-width="18"/></svg>Limicelia</p>
+        <p>A practice studio attending to what's alive in communities and organizations.</p>
+      </div>
+      <nav aria-label="Footer: this site">
+        <h2>This site</h2>
+        <a href="#work">Initiatives</a><a href="#about">About</a><a href="#support">Take part</a>
+      </nav>
+      <nav aria-label="Footer: initiatives">
+        <h2>Visit</h2>
+        <a href="https://practice.presentofwork.org">The Present of Work</a><a href="https://reclaimwork.org">Reclaim Work</a><a href="https://zenprivacycollective.org/">Zen Privacy Collective</a>
+      </nav>
+      <nav aria-label="Footer: contact and sponsor">
+        <h2>Contact</h2>
+        <a href="mailto:hello@limicelia.org">hello@limicelia.org</a><a href="https://www.inquiringsystems.org/">Inquiring Systems</a><a href="https://projects.propublica.org/nonprofits/organizations/942524840">Sponsor's public record</a>
+      </nav>
+    </div>
+    <p class="legal">© 2026 Limicelia. A fiscally sponsored project of Inquiring Systems Inc., a 501(c)(3) nonprofit, EIN 94-2524840.</p>
+  </footer>
+</div>
+<script>
+  // One page, three views, chosen by the address so Back and shared links work.
+  (function () {
+    var views = { '': 'home', '#home': 'home', '#work': 'home', '#about': 'about', '#support': 'support' };
+    var titles = { home: 'Limicelia', about: 'About | Limicelia', support: 'Take part | Limicelia' };
+    function show(moved) {
+      if (!(location.hash in views)) { return; }
+      var name = views[location.hash];
+      document.querySelectorAll('[data-view]').forEach(function (v) { v.hidden = v.dataset.view !== name; });
+      document.querySelectorAll('header nav a[href^="#"]').forEach(function (a) {
+        if (views[a.getAttribute('href')] === name) { a.setAttribute('aria-current', 'page'); } else { a.removeAttribute('aria-current'); }
+      });
+      document.title = titles[name];
+      if (!moved) { return; }
+      var target = location.hash === '#work' || name !== 'home' ? document.getElementById(location.hash.slice(1)) : null;
+      if (location.hash === '#work') { target.scrollIntoView(); } else { window.scrollTo(0, 0); }
+      if (target) { target.focus({ preventScroll: true }); }
+    }
+    window.addEventListener('hashchange', function () { show(true); });
+    show(false);
+  })();
+  document.querySelectorAll('.scene').forEach(function (el) {
+    el.addEventListener('pointermove', function (e) {
+      var b = el.getBoundingClientRect();
+      el.style.setProperty('--x', (e.clientX - b.left) + 'px');
+      el.style.setProperty('--y', (e.clientY - b.top) + 'px');
+      el.style.setProperty('--r', '22rem');
+    });
+  });
+</script>
 </body>
 </html>
